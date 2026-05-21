@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM & Event Manipulation Cheatsheet</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Interview Cheatsheet</div>
+  <h1><span class="dom">DOM</span> &amp; <span class="evt">Event</span><br>Manipulation</h1>
+  <p class="subtitle">// essential concepts · quick reference · with examples</p>
+  <div class="divider"></div>
+</header>
+
+<!-- ════════════════════════ DOM ════════════════════════ -->
+<div class="section-label">
+  <div class="dot" style="background:var(--accent-dom)"></div>
+  <h2 style="color:var(--accent-dom)">DOM Manipulation</h2>
+  <div class="line"></div>
+</div>
+
+<div class="grid">
+
+  <!-- 1 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">DOM (Document Object Model)</span>
+      <span class="tag">Core</span>
+    </div>
+    <p class="definition">A tree-structured, in-memory representation of an HTML document. Every tag becomes a <code>node</code>; JavaScript can read and modify this tree to change what's displayed on screen.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="cmt">// HTML: &lt;p id="msg"&gt;Hello&lt;/p&gt;</span>
+<span class="kw">const</span> el = document.<span class="fn dom-hl">getElementById</span>(<span class="str">'msg'</span>);
+console.<span class="fn">log</span>(el.nodeName);   <span class="cmt">// "P"</span>
+console.<span class="fn">log</span>(el.nodeType);   <span class="cmt">// 1 (Element node)</span></pre>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">Selecting Elements</span>
+      <span class="tag">Access</span>
+    </div>
+    <p class="definition">Methods to grab elements: <code>getElementById</code>, <code>querySelector</code> (first match), <code>querySelectorAll</code> (NodeList), <code>getElementsByClassName</code>, <code>getElementsByTagName</code>.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> byId  = document.<span class="fn dom-hl">getElementById</span>(<span class="str">'app'</span>);
+<span class="kw">const</span> first = document.<span class="fn dom-hl">querySelector</span>(<span class="str">'.card'</span>);
+<span class="kw">const</span> all   = document.<span class="fn dom-hl">querySelectorAll</span>(<span class="str">'li'</span>);
+all.<span class="fn">forEach</span>(li => console.<span class="fn">log</span>(li.textContent));</pre>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">Creating Elements</span>
+      <span class="tag">Write</span>
+    </div>
+    <p class="definition"><code>document.createElement('tag')</code> creates a new node in memory. Must be appended via <code>appendChild</code>, <code>append</code>, or <code>insertBefore</code> to become visible.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> li = document.<span class="fn dom-hl">createElement</span>(<span class="str">'li'</span>);
+li.textContent = <span class="str">'New item'</span>;
+document.<span class="fn">querySelector</span>(<span class="str">'ul'</span>)
+        .<span class="fn dom-hl">appendChild</span>(li);</pre>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">innerHTML vs textContent</span>
+      <span class="tag">Content</span>
+    </div>
+    <p class="definition"><code>innerHTML</code> sets/gets HTML markup (XSS risk). <code>textContent</code> sets/gets plain text only (faster, safe). Prefer <code>textContent</code> for user-supplied data.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> div = document.<span class="fn">querySelector</span>(<span class="str">'div'</span>);
+
+div.<span class="dom-hl">innerHTML</span>     = <span class="str">'&lt;b&gt;Bold&lt;/b&gt;'</span>;  <span class="cmt">// renders tag</span>
+div.<span class="dom-hl">textContent</span>  = <span class="str">'&lt;b&gt;Bold&lt;/b&gt;'</span>;  <span class="cmt">// shows as text</span></pre>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">Modifying Attributes</span>
+      <span class="tag">Attrs</span>
+    </div>
+    <p class="definition"><code>getAttribute</code> / <code>setAttribute</code> / <code>removeAttribute</code> manipulate HTML attributes. Direct property shortcuts exist for common ones: <code>element.id</code>, <code>element.src</code>.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> img = document.<span class="fn">querySelector</span>(<span class="str">'img'</span>);
+
+img.<span class="fn dom-hl">setAttribute</span>(<span class="str">'alt'</span>, <span class="str">'A cat'</span>);
+img.<span class="fn dom-hl">getAttribute</span>(<span class="str">'src'</span>);       <span class="cmt">// "/cat.png"</span>
+img.<span class="fn dom-hl">removeAttribute</span>(<span class="str">'title'</span>);</pre>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">classList API</span>
+      <span class="tag">Styles</span>
+    </div>
+    <p class="definition">Manage CSS classes without overwriting: <code>classList.add</code>, <code>.remove</code>, <code>.toggle</code>, <code>.contains</code>, <code>.replace</code>. Preferred over mutating <code>className</code>.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> btn = document.<span class="fn">querySelector</span>(<span class="str">'button'</span>);
+
+btn.classList.<span class="fn dom-hl">add</span>(<span class="str">'active'</span>);
+btn.classList.<span class="fn dom-hl">remove</span>(<span class="str">'disabled'</span>);
+btn.classList.<span class="fn dom-hl">toggle</span>(<span class="str">'hidden'</span>);     <span class="cmt">// flip</span>
+btn.classList.<span class="fn dom-hl">contains</span>(<span class="str">'active'</span>);  <span class="cmt">// true</span></pre>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">Inline Styles</span>
+      <span class="tag">Styles</span>
+    </div>
+    <p class="definition">Set via <code>element.style.property</code> (camelCase). Only reads inline styles — use <code>getComputedStyle(el)</code> to read final computed values from stylesheets.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> box = document.<span class="fn">querySelector</span>(<span class="str">'.box'</span>);
+
+box.<span class="dom-hl">style</span>.backgroundColor = <span class="str">'coral'</span>;
+box.<span class="dom-hl">style</span>.fontSize = <span class="str">'18px'</span>;
+
+<span class="kw">const</span> size = <span class="fn dom-hl">getComputedStyle</span>(box).fontSize;</pre>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">DOM Traversal</span>
+      <span class="tag">Navigate</span>
+    </div>
+    <p class="definition">Navigate the tree using <code>parentElement</code>, <code>children</code>, <code>firstElementChild</code>, <code>lastElementChild</code>, <code>nextElementSibling</code>, <code>previousElementSibling</code>.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> item = document.<span class="fn">querySelector</span>(<span class="str">'li.active'</span>);
+
+item.<span class="dom-hl">parentElement</span>;          <span class="cmt">// &lt;ul&gt;</span>
+item.<span class="dom-hl">nextElementSibling</span>;      <span class="cmt">// next &lt;li&gt;</span>
+item.<span class="dom-hl">parentElement</span>.children;  <span class="cmt">// all &lt;li&gt;s</span></pre>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">Removing Elements</span>
+      <span class="tag">Delete</span>
+    </div>
+    <p class="definition"><code>element.remove()</code> detaches the element. Older pattern: <code>parent.removeChild(child)</code>. Removed elements still live in memory if you hold a reference.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> toast = document.<span class="fn">querySelector</span>(<span class="str">'.toast'</span>);
+
+<span class="cmt">// modern</span>
+toast.<span class="fn dom-hl">remove</span>();
+
+<span class="cmt">// legacy</span>
+toast.parentElement.<span class="fn dom-hl">removeChild</span>(toast);</pre>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">DocumentFragment</span>
+      <span class="tag">Perf</span>
+    </div>
+    <p class="definition">A lightweight, off-DOM container. Build nodes inside it, then append once — avoids repeated reflows. Ideal for inserting large lists efficiently.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> frag = document.<span class="fn dom-hl">createDocumentFragment</span>();
+[<span class="str">'a'</span>,<span class="str">'b'</span>,<span class="str">'c'</span>].<span class="fn">forEach</span>(text => {
+  <span class="kw">const</span> li = document.<span class="fn">createElement</span>(<span class="str">'li'</span>);
+  li.textContent = text;
+  frag.<span class="fn">appendChild</span>(li);
+});
+document.<span class="fn">querySelector</span>(<span class="str">'ul'</span>).<span class="fn dom-hl">appendChild</span>(frag);</pre>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">Reflow vs Repaint</span>
+      <span class="tag">Perf</span>
+    </div>
+    <p class="definition"><strong>Reflow</strong> — layout recalculation (expensive). <strong>Repaint</strong> — visual update without layout change (cheaper). Batch DOM writes; avoid reading layout props inside loops.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="cmt">// ❌ triggers reflow each iteration</span>
+items.<span class="fn">forEach</span>(el => el.style.width = box.<span class="dom-hl">offsetWidth</span> + <span class="str">'px'</span>);
+
+<span class="cmt">// ✅ read once, write in batch</span>
+<span class="kw">const</span> w = box.<span class="dom-hl">offsetWidth</span>;
+items.<span class="fn">forEach</span>(el => el.style.width = w + <span class="str">'px'</span>);</pre>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="card dom-card">
+    <div class="topic-row">
+      <span class="topic-name">dataset (data-* attrs)</span>
+      <span class="tag">Data</span>
+    </div>
+    <p class="definition">Store custom data on elements via <code>data-key="value"</code> in HTML. Read/write in JS through <code>element.dataset.key</code>. No extra variables or hidden fields needed.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="cmt">&lt;!-- HTML: &lt;div data-user-id="42"&gt; --&gt;</span>
+<span class="kw">const</span> div = document.<span class="fn">querySelector</span>(<span class="str">'div'</span>);
+
+div.<span class="dom-hl">dataset</span>.userId;       <span class="cmt">// "42"</span>
+div.<span class="dom-hl">dataset</span>.role = <span class="str">'admin'</span>; <span class="cmt">// adds data-role</span></pre>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════ EVENTS ════════════════════════ -->
+<div class="section-label">
+  <div class="dot" style="background:var(--accent-evt)"></div>
+  <h2 style="color:var(--accent-evt)">Event Manipulation</h2>
+  <div class="line"></div>
+</div>
+
+<div class="grid">
+
+  <!-- 1 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">addEventListener</span>
+      <span class="tag">Core</span>
+    </div>
+    <p class="definition">Attaches a callback to an event. Preferred over inline <code>onclick</code> — supports multiple listeners and easy removal.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> btn = document.<span class="fn">querySelector</span>(<span class="str">'button'</span>);
+
+btn.<span class="fn evt-hl">addEventListener</span>(<span class="str">'click'</span>, () => {
+  console.<span class="fn">log</span>(<span class="str">'clicked!'</span>);
+});</pre>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">Event Object (e)</span>
+      <span class="tag">Core</span>
+    </div>
+    <p class="definition">Auto-passed to every handler. Key props: <code>e.target</code> (fired element), <code>e.currentTarget</code> (listener element), <code>e.type</code>, <code>e.key</code>, <code>e.clientX/Y</code>.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre>btn.<span class="fn evt-hl">addEventListener</span>(<span class="str">'click'</span>, (e) => {
+  console.<span class="fn">log</span>(e.<span class="evt-hl">target</span>);        <span class="cmt">// clicked el</span>
+  console.<span class="fn">log</span>(e.<span class="evt-hl">type</span>);          <span class="cmt">// "click"</span>
+  console.<span class="fn">log</span>(e.<span class="evt-hl">clientX</span>);      <span class="cmt">// mouse X</span>
+});</pre>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">Event Bubbling</span>
+      <span class="tag">Flow</span>
+    </div>
+    <p class="definition">After firing on the target, the event bubbles up through ancestors to <code>document</code>. Most events bubble by default. Use <code>e.stopPropagation()</code> to halt.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="cmt">// click child → fires child, then parent</span>
+parent.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () =>
+  console.<span class="fn">log</span>(<span class="str">'parent heard it'</span>));
+
+child.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, e => {
+  e.<span class="fn evt-hl">stopPropagation</span>(); <span class="cmt">// stops here</span>
+});</pre>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">Event Capturing</span>
+      <span class="tag">Flow</span>
+    </div>
+    <p class="definition">First phase: event travels <em>down</em> from <code>document</code> to the target before bubbling back up. Opt in with <code>true</code> as the third arg.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="cmt">// fires BEFORE child's bubble listener</span>
+parent.<span class="fn evt-hl">addEventListener</span>(
+  <span class="str">'click'</span>,
+  () => console.<span class="fn">log</span>(<span class="str">'capture phase'</span>),
+  <span class="num">true</span>   <span class="cmt">// &lt;-- enable capture</span>
+);</pre>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">Event Delegation</span>
+      <span class="tag">Pattern</span>
+    </div>
+    <p class="definition">One listener on a parent handles events from all children via bubbling. Use <code>e.target.matches()</code> to filter. Works on dynamically added elements too.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre>document.<span class="fn">querySelector</span>(<span class="str">'ul'</span>)
+  .<span class="fn evt-hl">addEventListener</span>(<span class="str">'click'</span>, e => {
+    <span class="kw">if</span> (e.target.<span class="fn">matches</span>(<span class="str">'li'</span>)) {
+      console.<span class="fn">log</span>(<span class="str">'li clicked:'</span>, e.target.textContent);
+    }
+  });</pre>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">preventDefault()</span>
+      <span class="tag">Control</span>
+    </div>
+    <p class="definition">Stops the browser's default action (e.g., form submit, link navigate). Does NOT stop propagation — use <code>stopPropagation()</code> separately if needed.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre>form.<span class="fn evt-hl">addEventListener</span>(<span class="str">'submit'</span>, e => {
+  e.<span class="fn evt-hl">preventDefault</span>(); <span class="cmt">// no page reload</span>
+  console.<span class="fn">log</span>(<span class="str">'handle data manually'</span>);
+});
+
+link.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, e =>
+  e.<span class="fn evt-hl">preventDefault</span>()); <span class="cmt">// no navigation</span></pre>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">removeEventListener</span>
+      <span class="tag">Cleanup</span>
+    </div>
+    <p class="definition">Removes a previously added listener. The function reference must be identical — anonymous functions cannot be removed. Critical for avoiding memory leaks.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">function</span> <span class="fn">handleClick</span>() {
+  console.<span class="fn">log</span>(<span class="str">'clicked'</span>);
+}
+
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, handleClick);
+
+<span class="cmt">// later — same reference required</span>
+btn.<span class="fn evt-hl">removeEventListener</span>(<span class="str">'click'</span>, handleClick);</pre>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">once &amp; passive options</span>
+      <span class="tag">Options</span>
+    </div>
+    <p class="definition"><code>{ once: true }</code> auto-removes after one fire. <code>{ passive: true }</code> promises no <code>preventDefault</code>, letting the browser optimize scroll/touch performance.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="cmt">// fires only once, then auto-removed</span>
+btn.<span class="fn evt-hl">addEventListener</span>(<span class="str">'click'</span>, fn, { <span class="num">once</span>: <span class="num">true</span> });
+
+<span class="cmt">// smoother scroll, no layout blocking</span>
+window.<span class="fn evt-hl">addEventListener</span>(<span class="str">'scroll'</span>, fn, { <span class="num">passive</span>: <span class="num">true</span> });</pre>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">Custom Events</span>
+      <span class="tag">Advanced</span>
+    </div>
+    <p class="definition">Create with <code>new CustomEvent('name', { detail, bubbles })</code> then fire via <code>dispatchEvent</code>. Great for decoupled, component-style communication without a framework.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="kw">const</span> ev = <span class="kw">new</span> <span class="fn evt-hl">CustomEvent</span>(<span class="str">'userLogin'</span>, {
+  detail: { name: <span class="str">'Alice'</span> },
+  bubbles: <span class="num">true</span>
+});
+document.<span class="fn evt-hl">dispatchEvent</span>(ev);
+
+document.<span class="fn">addEventListener</span>(<span class="str">'userLogin'</span>, e =>
+  console.<span class="fn">log</span>(e.detail.name)); <span class="cmt">// "Alice"</span></pre>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">Debounce vs Throttle</span>
+      <span class="tag">Perf</span>
+    </div>
+    <p class="definition"><strong>Debounce</strong> — fires only after a quiet period (search input). <strong>Throttle</strong> — fires at most once per interval (scroll/resize). Both prevent handlers running too often.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="cmt">// debounce — wait 300ms after last keystroke</span>
+<span class="kw">let</span> timer;
+input.<span class="fn">addEventListener</span>(<span class="str">'input'</span>, () => {
+  <span class="fn">clearTimeout</span>(timer);
+  timer = <span class="fn evt-hl">setTimeout</span>(() => <span class="fn">search</span>(), <span class="num">300</span>);
+});</pre>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">Common Event Types</span>
+      <span class="tag">Reference</span>
+    </div>
+    <p class="definition"><strong>Mouse:</strong> <code>click</code>, <code>dblclick</code>, <code>mouseover</code> · <strong>Keyboard:</strong> <code>keydown</code>, <code>keyup</code> · <strong>Form:</strong> <code>submit</code>, <code>input</code>, <code>focus</code>, <code>blur</code> · <strong>Window:</strong> <code>resize</code>, <code>scroll</code>.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre>input.<span class="fn evt-hl">addEventListener</span>(<span class="str">'keydown'</span>, e => {
+  <span class="kw">if</span> (e.key === <span class="str">'Enter'</span>) <span class="fn">submit</span>();
+});
+
+input.<span class="fn evt-hl">addEventListener</span>(<span class="str">'focus'</span>, () =>
+  input.classList.<span class="fn">add</span>(<span class="str">'focused'</span>));</pre>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="card evt-card">
+    <div class="topic-row">
+      <span class="topic-name">DOMContentLoaded vs load</span>
+      <span class="tag">Timing</span>
+    </div>
+    <p class="definition"><code>DOMContentLoaded</code> fires when HTML is parsed (before images/CSS). <code>load</code> fires when all assets are fully loaded. Prefer <code>DOMContentLoaded</code> for faster script init.</p>
+    <div class="code-block">
+      <div class="code-label">example</div>
+      <pre><span class="cmt">// DOM ready — no need to wait for images</span>
+document.<span class="fn evt-hl">addEventListener</span>(<span class="str">'DOMContentLoaded'</span>, () =>
+  <span class="fn">initApp</span>());
+
+<span class="cmt">// everything loaded (images, fonts, etc.)</span>
+window.<span class="fn evt-hl">addEventListener</span>(<span class="str">'load'</span>, () =>
+  <span class="fn">initCharts</span>());</pre>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  DOM &amp; Event Manipulation · Interview Quick Reference · 2026
+</footer>
+
+</body>
+</html>
