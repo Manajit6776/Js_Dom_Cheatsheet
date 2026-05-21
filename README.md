@@ -64,3 +64,5 @@ Simply open `cheatsheet-with-example.html` in any modern browser. No build step 
 - DOM concepts highlighted in **cyan**
 - Event concepts highlighted in **coral**
 - Code blocks with syntax coloring for readability
+
+### 🤍Please Give me a Star⭐
